@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizing Units</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 12px;
+        }
+
+        /* html is a root element  */
+
+        .box {
+            box-sizing: border-box;
+            border: 2px solid black;
+
+            /* width: 770px; */
+
+            width: 80vw;
+
+            /* vw= viewport width= makes it responsive har device ke acc. set ho jayega */
+
+            /* height: 10vh; */
+
+            background-color: aquamarine;
+
+            margin: auto;
+
+            /* make it in center but when it is a block element,in inline element ye center nhi hoga */
+        }
+
+        .container {
+
+            border: 2px solid black;
+            margin: 23px auto;
+            /* width: 770px; */
+            width: 80vw;
+            /* height: 80vh; */
+            /* vh=viewport hieght */
+
+            min-height: 80vh;
+            box-sizing: border-box;
+            background-color: aqua;
+            font-size: 18px;
+
+        }
+
+        .container p {
+            border: 2px solid;
+            font-size: 2em;
+            /* rem = root element ke respect m itna size dedo, em= element ke respect m itna dedo   */
+
+            width: 50%;
+            /* % mean parents ki % */
+        }
+
+        /* sometime width>height
+        but in phone height>width
+        so if you are in phone then vmin=width
+        but if yo are in pc then vmin=height */
+
+        .mycont {
+            box-sizing: border-box;
+            margin: 23px auto;
+            border: 2px solid black;
+            width: 80vw;
+            background-color: red;
+            color: yellow;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        This is a Box
+    </div>
+
+    <div class="container">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem cumque ducimus recusandae placeat officia unde
+            mollitia, modi nobis temporibus quas! Velit quae expedita ex nesciunt laboriosam!
+        </p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore autem animi maxime rem! Aperiam similique ut sint, quas adipisci quae deleniti, officia tempore dolore illum vel distinctio qui quia rerum, minima aspernatur vero facere! Minima harum labore praesentium amet, sunt esse nihil quidem, quas eaque, repudiandae aliquid doloribus ad eum! Earum, laborum, fuga aliquam expedita voluptatibus velit optio magnam facere eos corporis suscipit sit. Illo quam alias dolorem aliquid dolorum natus soluta sequi quidem, commodi odio odit ducimus id consequatur et quisquam tempora. Explicabo ullam necessitatibus eos harum obcaecati autem ut hic quidem. Itaque maxime excepturi, labore animi voluptates natus impedit consequuntur illo voluptatum esse quia ullam minima neque, corporis reprehenderit. Culpa cum quis excepturi! Accusamus unde nobis commodi est laboriosam ipsam incidunt maiores rem temporibus sequi voluptate consequuntur consequatur magnam modi, perferendis harum? Aperiam possimus iste a nulla cupiditate illum, hic eligendi distinctio, totam quo, quidem laborum porro nostrum ut. Tenetur, numquam veniam recusandae cupiditate porro at neque repellat! Ad labore exercitationem beatae. Architecto dignissimos optio laboriosam nulla quisquam eos qui voluptates non eum mollitia cumque, reprehenderit soluta earum similique tempora illo vel dolorem expedita corporis, ea, explicabo laudantium nemo. Officiis minima aspernatur quas atque tempore deserunt, voluptates quasi?</p>
+        
+    </div>
+    <div class="mycont">
+        I am another container
+    </div>
+</body>
+
+</html>
