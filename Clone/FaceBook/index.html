@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Circle — Demo sign in</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(84, 119, 235, .12), transparent 34rem),
+        radial-gradient(ellipse at 85% 85%, rgba(91, 190, 166, .12), transparent 30rem),
+        #f3f6fb;
+    }
+
+    .layout {
+      width: min(100%, 990px);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(40px, 8vw, 100px);
+    }
+
+    .intro { padding-bottom: 12px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #3158d8;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(145deg, #6586f5, #3457d5);
+      box-shadow: 0 8px 18px rgba(58, 89, 205, .24);
+    }
+
+    .brand-mark svg { width: 23px; height: 23px; }
+
+    h1 {
+      max-width: 480px;
+      margin: 28px 0 16px;
+      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .intro p {
+      max-width: 420px;
+      margin: 0;
+      color: #667187;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid rgba(222, 228, 239, .9);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 24px 70px rgba(37, 52, 92, .1);
+    }
+
+    .demo-note {
+      margin: 0 0 22px;
+      padding: 10px 12px;
+      border: 1px solid #dce5ff;
+      border-radius: 10px;
+      color: #3853a1;
+      background: #f3f6ff;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing: -.03em;
+    }
+
+    .card-subtitle {
+      margin: 0 0 22px;
+      color: #788196;
+      font-size: .92rem;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      color: #3d475c;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #dce1ea;
+      border-radius: 10px;
+      outline: none;
+      color: #172033;
+      background: #fff;
+      font: inherit;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+
+    input::placeholder { color: #a4acba; }
+
+    input:focus {
+      border-color: #5875e4;
+      box-shadow: 0 0 0 3px rgba(88, 117, 228, .14);
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: #4265df;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease;
+    }
+
+    button:hover { background: #3455ce; }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid #aebeff; outline-offset: 3px; }
+
+    .feedback {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: #3853a1;
+      font-size: .84rem;
+      text-align: center;
+    }
+
+    .card-footer {
+      margin: 18px 0 0;
+      color: #8991a1;
+      font-size: .78rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 36px 20px; }
+      .layout { max-width: 460px; grid-template-columns: 1fr; gap: 30px; }
+      .intro { text-align: center; }
+      .intro p { margin-inline: auto; }
+      h1 { margin-top: 20px; font-size: clamp(2.2rem, 10vw, 3rem); }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 26px 15px; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="intro" aria-labelledby="welcome-heading">
+      <div class="brand" aria-label="Circle">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7.1 12.2a4.9 4.9 0 0 1 8.3-3.5M16.9 11.8a4.9 4.9 0 0 1-8.3 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m14 6.8 2 .8-.7 2M10 17.2l-2-.8.7-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Circle
+      </div>
+      <h1 id="welcome-heading">Good things happen when we connect.</h1>
+      <p>Catch up with your people, share a little joy, and find your place in the conversation.</p>
+    </section>
+
+    <section class="card" aria-labelledby="signin-heading">
+      <p class="demo-note"><strong>Practice demo:</strong> This sign-in form is only a visual mockup. Don't enter a real password; nothing is sent or saved.</p>
+      <h2 id="signin-heading">Welcome back</h2>
+      <p class="card-subtitle">Sign in to your Circle demo account</p>
+      <form id="demo-form">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="off">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter a demo password" autocomplete="new-password">
+        <button type="submit">Continue</button>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="card-footer">Demo interface only · No account or authentication service is connected</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById("demo-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("feedback").textContent = "Demo only — no sign-in was attempted.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
