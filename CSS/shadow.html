@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow and Outline</title>
+    <style>
+        .box{
+         border: 2px solid black;
+         padding: 34px;   
+         box-shadow: 5px 15px 5px  #b26e6e inset;
+        }
+
+        .text-element{
+            text-shadow: 3px 4px 4px #3d9aeb;
+            outline: 2px solid skyblue;
+            /* border: 2px solid red; */
+            outline-offset: 5px ;
+            border-radius: 3px;
+            /* border space leta h or outline koi space nhi leti dono same lagti h or outline border ki property follow krta h  */
+        }
+    </style>
+</head>
+<body>
+     <div class="box">
+        I am a box
+     </div>
+
+     <p class="text-element">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nam libero dolorem harum illum quod vero minus pariatur sequi. Nisi libero iusto quasi qui expedita architecto sapiente aliquam quod, quaerat commodi nam reiciendis molestiae at?
+     </p>
+</body>
+</html>
